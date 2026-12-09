@@ -46,7 +46,7 @@ const projects: Project[] = [
     role: { en: 'Editing & Motion Graphics', ar: 'مونتاج وموشن جرافيك' },
   },
   {
-    id: 'iWc8M0oUllA', thumb: abdelwahabThumb, vertical: false,
+    id: '_lzQGNhJOio', thumb: abdelwahabThumb, vertical: false,
     title: { en: 'Abdelwahab Book Promo', ar: 'إعلان كتاب عبد الوهاب' },
     category: { en: 'Publishing', ar: 'النشر' },
     role: { en: 'AI Animation', ar: 'أنيميشن بالذكاء الاصطناعي' },
