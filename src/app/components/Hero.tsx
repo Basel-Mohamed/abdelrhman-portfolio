@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Play, Video, Brain, Palette } from 'lucide-react';
+import { ArrowRight, Play, Video, Brain } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import profileImg from "../../../assets/1.jpg"
 
@@ -27,13 +27,12 @@ const Hero = () => {
   const badges = [
     { text: t('hero.badge.video'), icon: <Video size={14} /> },
     { text: t('hero.badge.ai'), icon: <Brain size={14} /> },
-    { text: t('hero.badge.graphic'), icon: <Palette size={14} /> },
   ];
 
   const stats = [
     { num: 2, suffix: "+", label: t('hero.stats.exp') },
     { num: 150, suffix: "+", label: t('hero.stats.projects') },
-    { num: 100, suffix: "%", label: t('hero.stats.strategy') },
+    { num: 15, suffix: "+", label: t('hero.stats.strategy') },
   ];
 
   return (
