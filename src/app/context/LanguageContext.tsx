@@ -24,7 +24,7 @@ const translations: Record<string, Record<Language, string>> = {
   'hero.badge.video': { en: 'Video Editor', ar: 'مونتير فيديو' },
   'hero.badge.ai': { en: 'AI Video Creator', ar: 'صانع فيديو بالذكاء الاصطناعي' },
   'hero.badge.graphic': { en: 'Graphic Designer', ar: 'مصمم جرافيك' },
-  'hero.mainHeadline': { en: 'Crafting High-Impact Video Experiences That Drive Real Business Results', ar: 'صناعة تجارب فيديو عالية التأثير تحقق نتائج حقيقية للأعمال' },
+  'hero.mainHeadline': { en: 'Brand Videos That Get Watched, Edited, Animated, and AI-Powered', ar: 'فيديوهات للعلامات التجارية تجذب المشاهدة، مونتاج وموشن جرافيك وذكاء اصطناعي' },
   'hero.subHeadline': { en: 'Building visually compelling content that delivers real business impact', ar: 'بناء محتوى بصري جذاب يحقق تأثيراً تجارياً حقيقياً' },
   'hero.stats.exp': { en: '2+ Years Experience', ar: '+2 سنوات خبرة' },
   'hero.stats.projects': { en: '150+ Projects Delivered', ar: '+150 مشروع ناجح' },
