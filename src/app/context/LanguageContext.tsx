@@ -88,11 +88,11 @@ const translations: Record<string, Record<Language, string>> = {
   },
 
   'exp.role4': { en: 'Video Editor & AI Video Creator', ar: 'مونتير فيديو وصانع فيديوهات بالذكاء الاصطناعي' },
-  'exp.company4': { en: 'Upshifters', ar: 'أب شيفترز' },
-  'exp.date4': { en: 'Oct 2026 - Present', ar: 'أكتوبر 2026 - الآن' },
-  'exp.desc4': { 
-    en: "Produce video content for the Saudi market across the automotive, finance, and FMCG sectors, working with brands such as MG, Mitsubishi, and others. Handle the post-production process from supplied footage and scripts to final delivery, adapting to different creative approaches, from performance-driven videos with established creative guidelines to projects that allow for greater creative input and editorial decision-making.", 
-    ar: "أنتج محتوى فيديو للسوق السعودي في قطاعات السيارات والتمويل والسلع الاستهلاكية سريعة الدوران، بالعمل مع علامات تجارية مثل MG وMitsubishi وغيرها. أتولى مرحلة ما بعد الإنتاج من المادة المصورة والسكريبتات وحتى التسليم النهائي، مع التكيّف مع أساليب إبداعية مختلفة، بدءاً من فيديوهات الأداء ذات الإرشادات الإبداعية المحددة وصولاً إلى مشاريع تتيح مساحة أكبر للمساهمة الإبداعية واتخاذ القرارات التحريرية." 
+  'exp.company4': { en: 'Fornax World', ar: 'فورناكس وورلد' },
+  'exp.date4': { en: 'Nov 2026 - Present', ar: 'نوفمبر 2026 - الآن' },
+  'exp.desc4': {
+    en: "Edit videos and create AI-generated video content for brands across the automotive, finance (banking), and publishing sectors, along with a range of other industries. Also work on ATL campaigns, adapting content for billboards and large-format outdoor screens, and handle each project from supplied footage and briefs to final delivery.",
+    ar: "أعمل على مونتاج الفيديوهات وإنتاج فيديوهات بالذكاء الاصطناعي لعلامات تجارية في قطاعات السيارات والتمويل (البنوك) والنشر، بالإضافة إلى صناعات أخرى متنوعة. كما أعمل على حملات ATL، بتجهيز المحتوى للوحات الإعلانية والشاشات الخارجية الكبيرة، وأتولى كل مشروع من المادة المصورة والبريف وحتى التسليم النهائي."
   },
 
   // Contact
