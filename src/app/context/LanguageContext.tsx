@@ -15,6 +15,7 @@ const translations: Record<string, Record<Language, string>> = {
   // Navbar
   'nav.home': { en: 'Home', ar: 'الرئيسية' },
   'nav.about': { en: 'About', ar: 'من أنا' },
+  'nav.work': { en: 'Work', ar: 'أعمالي' },
   'nav.experience': { en: 'Experience', ar: 'الخبرة' },
   'nav.brands': { en: 'Brands', ar: 'البراندات' },
   'nav.contact': { en: 'Contact', ar: 'تواصل معي' },
@@ -102,6 +103,11 @@ const translations: Record<string, Record<Language, string>> = {
   'brands.sector4': { en: 'Food & Restaurants', ar: 'الأغذية والمطاعم' },
   'brands.sector5': { en: 'Publishing', ar: 'النشر' },
   'brands.sector6': { en: 'Podcasts', ar: 'البودكاست' },
+
+  // Work
+  'work.eyebrow': { en: 'Selected Work', ar: 'أعمال مختارة' },
+  'work.title': { en: 'Recent Projects', ar: 'من أحدث أعمالي' },
+  'work.subtitle': { en: 'A selection of commercial, motion graphics and AI videos. Tap any project to watch it.', ar: 'مجموعة مختارة من الإعلانات وفيديوهات الموشن جرافيك والذكاء الاصطناعي. اضغط على أي مشروع لمشاهدته.' },
 
   // Contact
   'contact.title': { en: 'Get In Touch', ar: 'تواصل معي' },
