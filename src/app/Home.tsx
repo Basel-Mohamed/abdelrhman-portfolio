@@ -2,6 +2,7 @@ import React from 'react';
 import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
+import Brands from './components/Brands';
 import Contact from './components/Contact';
 
 const Home = () => {
@@ -10,6 +11,7 @@ const Home = () => {
       <Hero />
       <About />
       <Experience />
+      <Brands />
       <Contact />
     </main>
   );
