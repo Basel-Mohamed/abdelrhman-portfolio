@@ -95,6 +95,17 @@ const translations: Record<string, Record<Language, string>> = {
     ar: "أعمل على مونتاج الفيديوهات وإنتاج فيديوهات بالذكاء الاصطناعي لعلامات تجارية في قطاعات السيارات والتمويل (البنوك) والنشر، بالإضافة إلى صناعات أخرى متنوعة. كما أعمل على حملات ATL، بتجهيز المحتوى للوحات الإعلانية والشاشات الخارجية الكبيرة، وأتولى كل مشروع من المادة المصورة والبريف وحتى التسليم النهائي."
   },
 
+  // Brands
+  'brands.eyebrow': { en: 'Trusted By', ar: 'شركاء النجاح' },
+  'brands.title': { en: 'Brands I’ve Worked With', ar: 'علامات تجارية عملت معها' },
+  'brands.subtitle': { en: 'Video work for brands across automotive, banking, real estate, food, publishing, podcasts and more.', ar: 'أعمال فيديو لعلامات تجارية في السيارات والبنوك والعقارات والأغذية والنشر والبودكاست وغيرها.' },
+  'brands.sector1': { en: 'Automotive', ar: 'السيارات' },
+  'brands.sector2': { en: 'Banking', ar: 'البنوك' },
+  'brands.sector3': { en: 'Real Estate', ar: 'العقارات' },
+  'brands.sector4': { en: 'Food & Restaurants', ar: 'الأغذية والمطاعم' },
+  'brands.sector5': { en: 'Publishing', ar: 'النشر' },
+  'brands.sector6': { en: 'Podcasts', ar: 'البودكاست' },
+
   // Contact
   'contact.title': { en: 'Get In Touch', ar: 'تواصل معي' },
   'contact.name': { en: 'Name', ar: 'الاسم' },
