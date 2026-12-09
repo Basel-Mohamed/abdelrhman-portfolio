@@ -16,6 +16,7 @@ const translations: Record<string, Record<Language, string>> = {
   'nav.home': { en: 'Home', ar: 'الرئيسية' },
   'nav.about': { en: 'About', ar: 'من أنا' },
   'nav.experience': { en: 'Experience', ar: 'الخبرة' },
+  'nav.brands': { en: 'Brands', ar: 'البراندات' },
   'nav.contact': { en: 'Contact', ar: 'تواصل معي' },
   'nav.cta': { en: 'Let’s Work Together', ar: 'لنعمل معاً' },
 
@@ -44,21 +45,17 @@ const translations: Record<string, Record<Language, string>> = {
   'about.feat4.desc': { en: 'Impactful motion design', ar: 'تصميم حركي مؤثر' },
 
   'about.title': { en: 'About Me', ar: 'من أنا' },
-  'about.p1': { 
-    en: "I'm a Video Editor and AI Video & Graphic Creator focused on building visually compelling content that delivers real business impact.",
-    ar: "أنا مونتير فيديو وصانع محتوى بالذكاء الاصطناعي والجرافيك، أركز على بناء محتوى بصري جذاب يحقق نتائج ملموسة للأعمال."
+  'about.p1': {
+    en: "I’m Abdalrhman, a Video Editor, Motion Graphics Designer, and AI Video Creator with experience producing commercial and brand content across multiple industries.",
+    ar: "أنا عبد الرحمن، مونتير فيديو ومصمم موشن جرافيك وصانع فيديوهات بالذكاء الاصطناعي، ولدي خبرة في إنتاج المحتوى التجاري ومحتوى العلامات التجارية في مجالات متعددة."
   },
   'about.p2': {
-    en: "I combine creative direction with advanced editing workflows and AI tools to produce videos that capture attention, communicate a clear message, and elevate brand identity.",
-    ar: "أجمع بين التوجيه الإبداعي وسير العمل المتقدم في المونتاج وأدوات الذكاء الاصطناعي لإنتاج فيديوهات تجذب الانتباه، توصل رسالة واضحة، وترفع من هوية العلامة التجارية."
+    en: "What sets me apart is my ability to combine all three disciplines to deliver versatile, high-quality visual content, from traditional post-production to AI-powered production.",
+    ar: "ما يميزني هو قدرتي على الجمع بين التخصصات الثلاثة لتقديم محتوى بصري متنوع وعالي الجودة، بدءاً من مرحلة ما بعد الإنتاج التقليدية وصولاً إلى الإنتاج المعتمد على الذكاء الاصطناعي."
   },
   'about.p3': {
-    en: "My work centers on storytelling, clean visual design, and seamless execution, whether it's commercial content, social media campaigns, or fast-paced short-form videos.",
-    ar: "يتركز عملي على السرد القصصي، التصميم البصري النظيف، والتنفيذ السلس، سواء كان محتوى تجارياً، حملات تواصل اجتماعي، أو فيديوهات قصيرة سريعة الإيقاع."
-  },
-  'about.p4': {
-    en: "I approach every project with a problem solver mindset, aiming to turn ideas into visuals that feel modern, engaging, and strategically aligned with the brand.",
-    ar: "أتعامل مع كل مشروع بعقلية حل المشكلات، بهدف تحويل الأفكار إلى مرئيات تبدو عصرية، جذابة، ومتوافقة استراتيجياً مع العلامة التجارية."
+    en: "I’ve contributed to projects for brands including MG, Mitsubishi, Bajaj, German Saudi Hospital, and Farben.",
+    ar: "شاركت في مشاريع لعلامات تجارية منها MG وMitsubishi وBajaj والمستشفى السعودي الألماني وFarben."
   },
 
   // Experience
