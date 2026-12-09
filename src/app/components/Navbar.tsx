@@ -22,6 +22,7 @@ const Navbar = () => {
     { name: t('nav.home'), href: '#home' },
     { name: t('nav.about'), href: '#about' },
     { name: t('nav.experience'), href: '#experience' },
+    { name: t('nav.brands'), href: '#brands' },
     { name: t('nav.contact'), href: '#contact' },
   ];
 
