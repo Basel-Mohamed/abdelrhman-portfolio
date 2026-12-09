@@ -124,14 +124,10 @@ const Brands = () => {
             transition={{ delay: 0.2 }}
             className="flex flex-wrap gap-2 justify-center mt-6"
           >
-            {sectors.map((key, i) => (
+            {sectors.map((key) => (
               <span
                 key={key}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
-                  i === 0
-                    ? 'border-[#4cc8ed]/60 text-[#4cc8ed] bg-[#4cc8ed]/5'
-                    : 'border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300'
-                }`}
+                className="px-4 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 transition-colors hover:border-[#4cc8ed]/60 hover:text-[#4cc8ed]"
               >
                 {t(key)}
               </span>
