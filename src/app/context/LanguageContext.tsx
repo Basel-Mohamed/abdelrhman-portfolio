@@ -26,7 +26,7 @@ const translations: Record<string, Record<Language, string>> = {
   'hero.mainHeadline': { en: 'Crafting High-Impact Video Experiences That Drive Real Business Results', ar: 'صناعة تجارب فيديو عالية التأثير تحقق نتائج حقيقية للأعمال' },
   'hero.subHeadline': { en: 'Building visually compelling content that delivers real business impact', ar: 'بناء محتوى بصري جذاب يحقق تأثيراً تجارياً حقيقياً' },
   'hero.stats.exp': { en: '2+ Years Experience', ar: '+2 سنوات خبرة' },
-  'hero.stats.projects': { en: '50+ Projects Delivered', ar: '+50 مشروع ناجح' },
+  'hero.stats.projects': { en: '100+ Projects Delivered', ar: '+100 مشروع ناجح' },
   'hero.stats.strategy': { en: 'Brand-Focused Strategy', ar: 'استراتيجية تركز على العلامة التجارية' },
   'hero.downloadCV': { en: 'Download CV', ar: 'تحميل السيرة الذاتية' },
   'hero.title': { en: 'Abdalrhman Ahmed', ar: 'عبد الرحمن أحمد' }, // Changed usage slightly to just name if needed, but existing is fine too.
