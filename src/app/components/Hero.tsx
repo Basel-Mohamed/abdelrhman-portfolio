@@ -32,7 +32,7 @@ const Hero = () => {
 
   const stats = [
     { num: 2, suffix: "+", label: t('hero.stats.exp') },
-    { num: 100, suffix: "+", label: t('hero.stats.projects') },
+    { num: 150, suffix: "+", label: t('hero.stats.projects') },
     { num: 100, suffix: "%", label: t('hero.stats.strategy') },
   ];
 
