@@ -73,7 +73,6 @@ const DRIVE_URL = 'https://drive.google.com/drive/u/1/folders/19MoOFdx__BZsQSN6X
 
 const WorkCard = ({ p, lang, onOpen, index }: { p: Project; lang: 'en' | 'ar'; onOpen: () => void; index: number }) => (
   <motion.button
-    layout
     type="button"
     onClick={onOpen}
     initial="hidden"
@@ -83,7 +82,6 @@ const WorkCard = ({ p, lang, onOpen, index }: { p: Project; lang: 'en' | 'ar'; o
       hidden: { clipPath: 'inset(100% 0% 0% 0% round 16px)', y: 40 },
       show: { clipPath: 'inset(0% 0% 0% 0% round 16px)', y: 0, transition: { duration: 1.05, ease: CUT, delay: (index % 4) * 0.08 } },
     }}
-    exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.25 } }}
     className={`group relative w-full overflow-hidden rounded-2xl bg-white/[0.04] text-start ring-1 ring-white/10 hover:ring-white/40 transition-[box-shadow] duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
       p.vertical ? 'aspect-[9/16]' : 'aspect-video'
     }`}
@@ -122,7 +120,6 @@ const Work = () => {
   const { t, language } = useLanguage();
   const lang = (language === 'ar' ? 'ar' : 'en') as 'en' | 'ar';
   const [active, setActive] = useState<Project | null>(null);
-  const [filter, setFilter] = useState<'all' | Skill>('all');
 
   useEffect(() => {
     if (!active) return;
@@ -136,16 +133,8 @@ const Work = () => {
     };
   }, [active]);
 
-  const shown = projects.filter((p) => filter === 'all' || p.skill === filter);
-  const verticals = shown.filter((p) => p.vertical);
-  const horizontals = shown.filter((p) => !p.vertical);
-
-  const filters: { key: 'all' | Skill; label: string }[] = [
-    { key: 'all', label: t('work.filter.all') },
-    { key: 'edit', label: t('work.filter.edit') },
-    { key: 'motion', label: t('work.filter.motion') },
-    { key: 'ai', label: t('work.filter.ai') },
-  ];
+  const verticals = projects.filter((p) => p.vertical);
+  const horizontals = projects.filter((p) => !p.vertical);
 
   return (
     <section id="work" className="relative py-16 md:py-28">
@@ -160,46 +149,19 @@ const Work = () => {
             </Reveal>
           </div>
 
-          <div className="flex gap-1.5 overflow-x-auto -mx-5 px-5 md:mx-0 md:px-0 pb-1 [scrollbar-width:none]" role="tablist">
-            {filters.map((f) => (
-              <button
-                key={f.key}
-                role="tab"
-                aria-selected={filter === f.key}
-                onClick={() => setFilter(f.key)}
-                className={`relative shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 ${
-                  filter === f.key ? 'text-black' : 'text-white/65 hover:text-white'
-                }`}
-              >
-                {filter === f.key && (
-                  <motion.span layoutId="work-filter" className="absolute inset-0 rounded-full bg-white" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
-                )}
-                <span className="absolute inset-0 rounded-full border border-white/15" />
-                <span className="relative">{f.label}</span>
-              </button>
-            ))}
-          </div>
         </div>
 
-        <AnimatePresence mode="popLayout">
-          {verticals.length > 0 && (
-            <motion.div key={`v-${filter}`} layout className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
-              {verticals.map((p, i) => (
-                <WorkCard key={p.id} p={p} lang={lang} index={i} onOpen={() => setActive(p)} />
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+          {verticals.map((p, i) => (
+            <WorkCard key={p.id} p={p} lang={lang} index={i} onOpen={() => setActive(p)} />
+          ))}
+        </div>
 
-        <AnimatePresence mode="popLayout">
-          {horizontals.length > 0 && (
-            <motion.div key={`h-${filter}`} layout className={`grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5 ${verticals.length ? 'mt-3 md:mt-5' : ''}`}>
-              {horizontals.map((p, i) => (
-                <WorkCard key={p.id} p={p} lang={lang} index={i} onOpen={() => setActive(p)} />
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5 mt-3 md:mt-5">
+          {horizontals.map((p, i) => (
+            <WorkCard key={p.id} p={p} lang={lang} index={i} onOpen={() => setActive(p)} />
+          ))}
+        </div>
 
         <a
           href={DRIVE_URL}
