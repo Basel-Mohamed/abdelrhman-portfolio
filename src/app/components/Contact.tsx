@@ -4,6 +4,7 @@ import { Mail, MapPin, Download, ArrowUpRight } from 'lucide-react';
 import { FaWhatsapp, FaLinkedinIn } from 'react-icons/fa';
 import { useLanguage } from '../context/LanguageContext';
 import { Eyebrow } from './Mark';
+import { CUT, SplitReveal, Reveal, CutLine, Magnetic } from './anim';
 import { CV_URL } from './Hero';
 
 const Contact = () => {
@@ -17,22 +18,28 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-16 md:py-28 border-t border-white/[0.06]">
+    <section id="contact" className="relative py-16 md:py-28">
+      <CutLine />
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+        <div>
           <Eyebrow>{t('contact.eyebrow')}</Eyebrow>
-          <h2 className="text-4xl md:text-7xl font-extrabold tracking-[-0.045em] text-white">{t('contact.title')}</h2>
-          <p className="mt-4 text-white/55 max-w-md leading-relaxed">{t('contact.subtitle')}</p>
-          <a
-            href={CV_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-7 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-black font-semibold hover:bg-white/85 transition-colors"
-          >
-            <Download size={17} />
-            {t('hero.downloadCV')}
-          </a>
-        </motion.div>
+          <SplitReveal text={t('contact.title')} stagger={0.1} className="text-4xl md:text-7xl font-extrabold tracking-[-0.045em] text-white" />
+          <Reveal delay={0.25}>
+            <p className="mt-4 text-white/55 max-w-md leading-relaxed">{t('contact.subtitle')}</p>
+            <Magnetic className="mt-7 inline-flex">
+              <a
+                href={CV_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative overflow-hidden inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-black font-semibold"
+              >
+                <span className="absolute inset-0 bg-black/0 group-hover:bg-black/[0.07] transition-colors" />
+                <Download size={17} className="relative transition-transform duration-500 group-hover:translate-y-0.5" />
+                <span className="relative">{t('hero.downloadCV')}</span>
+              </a>
+            </Magnetic>
+          </Reveal>
+        </div>
 
         <div className="grid sm:grid-cols-2 gap-2.5">
           {items.map((item, i) => {
@@ -43,7 +50,7 @@ const Contact = () => {
                     {item.icon}
                     {item.label}
                   </span>
-                  {item.href && <ArrowUpRight size={16} className="opacity-0 group-hover:opacity-100 transition-opacity rtl:-scale-x-100" />}
+                  {item.href && <ArrowUpRight size={16} className="opacity-30 -translate-x-1 translate-y-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-[opacity,transform] duration-500 rtl:-scale-x-100" />}
                 </span>
                 <span className="mt-3 block text-[15px] md:text-base font-semibold text-white break-all" dir={item.ltr ? 'ltr' : undefined}>
                   {item.value}
@@ -54,10 +61,10 @@ const Contact = () => {
             return (
               <motion.div
                 key={item.label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
+                initial={{ clipPath: 'inset(100% 0% 0% 0% round 16px)', y: 24 }}
+                whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', y: 0 }}
+                viewport={{ once: true, margin: '-40px 0px' }}
+                transition={{ duration: 0.95, ease: CUT, delay: 0.1 + i * 0.08 }}
               >
                 {item.href ? (
                   <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className={`${cls} hover:border-white/30 hover:bg-white/[0.04]`}>

@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useRef, useState } from 'react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { Plus } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Eyebrow } from './Mark';
+import { CUT, EASE, SplitReveal, CutLine } from './anim';
 
 type Job = { id: number; initials: string; current: boolean; tags: string[] };
 
@@ -17,26 +18,47 @@ const jobs: Job[] = [
 const Experience = () => {
   const { t } = useLanguage();
   const [open, setOpen] = useState<number | null>(jobs[0].id);
+  // The timeline line on the side fills as you scroll through the jobs.
+  const listRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 80%', 'end 55%'] });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
 
   return (
-    <section id="experience" className="py-16 md:py-28 border-t border-white/[0.06]">
+    <section id="experience" className="relative py-16 md:py-28">
+      <CutLine />
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-20">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+        <div className="lg:sticky lg:top-28 self-start">
           <Eyebrow>{t('exp.eyebrow')}</Eyebrow>
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-[-0.035em] text-white lg:sticky lg:top-28">{t('exp.title')}</h2>
-        </motion.div>
+          <SplitReveal text={t('exp.title')} className="text-3xl md:text-5xl font-extrabold tracking-[-0.035em] text-white" />
+        </div>
 
-        <div className="flex flex-col gap-2.5">
+        <div ref={listRef} className="relative flex flex-col gap-2.5 ps-6 md:ps-8">
+          {/* timeline: grey track, white fill driven by scroll */}
+          <span aria-hidden="true" className="absolute start-[5px] md:start-[7px] top-3 bottom-3 w-px bg-white/10" />
+          <motion.span
+            aria-hidden="true"
+            style={{ scaleY: fill }}
+            className="absolute start-[5px] md:start-[7px] top-3 bottom-3 w-px bg-white origin-top"
+          />
           {jobs.map((job, i) => {
             const isOpen = open === job.id;
             return (
+              <div key={job.id} className="relative">
+                {/* the dot on the timeline lights up as the job comes in */}
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute -start-6 md:-start-8 top-[30px] md:top-[34px] w-[11px] h-[11px] md:w-[15px] md:h-[15px] rounded-full border border-white/30 bg-[#0B0B0B]"
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1, backgroundColor: '#ffffff', borderColor: '#ffffff' }}
+                  viewport={{ once: true, margin: '-35% 0px -35% 0px' }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                />
               <motion.div
-                key={job.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ delay: i * 0.05 }}
-                className={`rounded-2xl border transition-colors ${isOpen ? 'border-white/20 bg-white/[0.04]' : 'border-white/10 hover:border-white/20'}`}
+                initial={{ clipPath: 'inset(0% 100% 0% 0% round 16px)', opacity: 0 }}
+                whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 16px)', opacity: 1 }}
+                viewport={{ once: true, margin: '-40px 0px' }}
+                transition={{ duration: 1, ease: CUT, delay: i * 0.08 }}
+                className={`relative rounded-2xl border transition-colors duration-500 ${isOpen ? 'border-white/20 bg-white/[0.04]' : 'border-white/10 hover:border-white/20 hover:bg-white/[0.02]'}`}
               >
                 <button
                   type="button"
@@ -68,16 +90,22 @@ const Experience = () => {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25 }}
+                      transition={{ duration: 0.45, ease: CUT }}
                       className="overflow-hidden"
                     >
                       <div className="px-4 md:px-5 pb-5 md:ps-[84px]">
                         <ul className="space-y-2">
-                          {['a', 'b'].map((k) => (
-                            <li key={k} className="relative ps-4 text-sm md:text-[15px] text-white/70 leading-relaxed">
+                          {['a', 'b'].map((k, bi) => (
+                            <motion.li
+                              key={k}
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.5, ease: EASE, delay: 0.12 + bi * 0.07 }}
+                              className="relative ps-4 text-sm md:text-[15px] text-white/70 leading-relaxed"
+                            >
                               <span className="absolute start-0 top-[0.7em] w-2 h-[2px] bg-white/60" />
                               {t(`exp.b${job.id}${k}`)}
-                            </li>
+                            </motion.li>
                           ))}
                         </ul>
                         <div className="mt-4 flex flex-wrap gap-1.5" dir="ltr">
@@ -92,6 +120,7 @@ const Experience = () => {
                   )}
                 </AnimatePresence>
               </motion.div>
+              </div>
             );
           })}
         </div>

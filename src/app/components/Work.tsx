@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Play, X, ArrowUpRight } from 'lucide-react';
 import { Eyebrow } from './Mark';
+import { CUT, EASE, SplitReveal, Reveal, CutLine } from './anim';
 import { useLanguage } from '../context/LanguageContext';
 
 import mgThumb from '../../../assets/work/mg.jpg';
@@ -75,29 +76,41 @@ const WorkCard = ({ p, lang, onOpen, index }: { p: Project; lang: 'en' | 'ar'; o
     layout
     type="button"
     onClick={onOpen}
-    initial={{ opacity: 0, y: 24 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0 }}
-    transition={{ duration: 0.35, delay: index * 0.04 }}
+    initial="hidden"
+    whileInView="show"
+    viewport={{ once: true, margin: '-60px 0px' }}
+    variants={{
+      hidden: { clipPath: 'inset(100% 0% 0% 0% round 16px)', y: 40 },
+      show: { clipPath: 'inset(0% 0% 0% 0% round 16px)', y: 0, transition: { duration: 1.05, ease: CUT, delay: (index % 4) * 0.08 } },
+    }}
+    exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.25 } }}
     className={`group relative w-full overflow-hidden rounded-2xl bg-white/[0.04] text-start ring-1 ring-white/10 hover:ring-white/40 transition-[box-shadow] duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
       p.vertical ? 'aspect-[9/16]' : 'aspect-video'
     }`}
     aria-label={`${p.title[lang]}, ${p.role[lang]}`}
   >
-    <img
-      src={p.thumb}
-      alt={p.title[lang]}
-      loading="lazy"
-      draggable={false}
-      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-    />
+    <motion.div
+      className="absolute inset-0"
+      variants={{ hidden: { scale: 1.3 }, show: { scale: 1, transition: { duration: 1.6, ease: EASE, delay: (index % 4) * 0.08 } } }}
+    >
+      <img
+        src={p.thumb}
+        alt={p.title[lang]}
+        loading="lazy"
+        draggable={false}
+        className="absolute inset-0 w-full h-full object-cover transition-[transform,filter] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06] grayscale-[35%] group-hover:grayscale-0"
+      />
+    </motion.div>
     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
 
-    <span className="absolute top-3 end-3 w-10 h-10 md:w-11 md:h-11 rounded-full bg-black/40 backdrop-blur-md ring-1 ring-white/25 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-colors duration-300">
+    <span className="absolute top-3 end-3 w-10 h-10 md:w-11 md:h-11 rounded-full bg-black/40 backdrop-blur-md ring-1 ring-white/25 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black group-hover:scale-110 transition-[background-color,color,transform] duration-500">
       <Play size={16} className="ms-0.5 fill-current" />
     </span>
 
-    <div className="absolute bottom-0 inset-x-0 p-3.5 md:p-5">
+    <span aria-hidden="true" className="absolute bottom-0 inset-x-0 h-[2px] bg-white/15">
+      <span className="block h-full bg-white origin-left rtl:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-[2400ms] ease-linear" />
+    </span>
+    <div className="absolute bottom-0 inset-x-0 p-3.5 md:p-5 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-1">
       <p className="text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">{p.category[lang]}</p>
       <h3 className="mt-1 text-white font-bold text-sm md:text-lg leading-tight">{p.title[lang]}</h3>
       <p className="mt-0.5 text-white/70 text-[11px] md:text-sm">{p.role[lang]}</p>
@@ -135,14 +148,17 @@ const Work = () => {
   ];
 
   return (
-    <section id="work" className="py-16 md:py-28 border-t border-white/[0.06]">
+    <section id="work" className="relative py-16 md:py-28">
+      <CutLine />
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 md:mb-12">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+          <div>
             <Eyebrow>{t('work.eyebrow')}</Eyebrow>
-            <h2 className="text-3xl md:text-5xl font-extrabold tracking-[-0.035em] text-white">{t('work.title')}</h2>
-            <p className="mt-3 text-white/55 max-w-xl leading-relaxed">{t('work.subtitle')}</p>
-          </motion.div>
+            <SplitReveal text={t('work.title')} className="text-3xl md:text-5xl font-extrabold tracking-[-0.035em] text-white" />
+            <Reveal delay={0.2}>
+              <p className="mt-3 text-white/55 max-w-xl leading-relaxed">{t('work.subtitle')}</p>
+            </Reveal>
+          </div>
 
           <div className="flex gap-1.5 overflow-x-auto -mx-5 px-5 md:mx-0 md:px-0 pb-1 [scrollbar-width:none]" role="tablist">
             {filters.map((f) => (
@@ -151,11 +167,15 @@ const Work = () => {
                 role="tab"
                 aria-selected={filter === f.key}
                 onClick={() => setFilter(f.key)}
-                className={`shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                  filter === f.key ? 'bg-white text-black' : 'border border-white/15 text-white/65 hover:text-white'
+                className={`relative shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 ${
+                  filter === f.key ? 'text-black' : 'text-white/65 hover:text-white'
                 }`}
               >
-                {f.label}
+                {filter === f.key && (
+                  <motion.span layoutId="work-filter" className="absolute inset-0 rounded-full bg-white" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
+                )}
+                <span className="absolute inset-0 rounded-full border border-white/15" />
+                <span className="relative">{f.label}</span>
               </button>
             ))}
           </div>
@@ -171,13 +191,15 @@ const Work = () => {
           )}
         </AnimatePresence>
 
-        {horizontals.length > 0 && (
-          <div className={`grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5 ${verticals.length ? 'mt-3 md:mt-5' : ''}`}>
-            {horizontals.map((p, i) => (
-              <WorkCard key={`${p.id}-${filter}`} p={p} lang={lang} index={i} onOpen={() => setActive(p)} />
-            ))}
-          </div>
-        )}
+        <AnimatePresence mode="popLayout">
+          {horizontals.length > 0 && (
+            <motion.div key={`h-${filter}`} layout className={`grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5 ${verticals.length ? 'mt-3 md:mt-5' : ''}`}>
+              {horizontals.map((p, i) => (
+                <WorkCard key={p.id} p={p} lang={lang} index={i} onOpen={() => setActive(p)} />
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <a
           href={DRIVE_URL}
@@ -213,10 +235,10 @@ const Work = () => {
             </button>
 
             <motion.div
-              initial={{ scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96, opacity: 0 }}
-              transition={{ duration: 0.25 }}
+              initial={{ clipPath: 'inset(50% 0% 50% 0%)', opacity: 0 }}
+              animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+              exit={{ clipPath: 'inset(50% 0% 50% 0%)', opacity: 0 }}
+              transition={{ duration: 0.6, ease: CUT }}
               onClick={(e) => e.stopPropagation()}
               className="flex flex-col items-center gap-4"
             >

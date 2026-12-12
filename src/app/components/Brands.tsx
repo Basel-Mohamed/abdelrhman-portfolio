@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 import { Eyebrow } from './Mark';
+import { CUT, EASE, SplitReveal, Reveal, CutLine, stagger, inViewProps } from './anim';
 
 import jaecoo from '../../../assets/brands/jaecoo.png';
 import mitsubishi from '../../../assets/brands/mitsubishi.png';
@@ -44,38 +45,48 @@ const Brands = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="brands" className="py-16 md:py-28 border-t border-white/[0.06]">
+    <section id="brands" className="relative py-16 md:py-28">
+      <CutLine />
       <style>{`
-        .brand-logo { filter: brightness(0) invert(1); opacity: .72; transition: filter .3s, opacity .3s; }
+        .brand-logo { filter: brightness(0) invert(1); opacity: .72; transition: filter .45s, opacity .45s, transform .6s cubic-bezier(.22,1,.36,1); }
+        .brand-tile:hover .brand-logo { transform: scale(1.08); }
         .brand-tile:hover, .brand-tile:focus-visible { background: #fff; border-color: #fff; }
         .brand-tile:hover .brand-logo, .brand-tile:focus-visible .brand-logo { filter: none; opacity: 1; }
       `}</style>
 
       <div className="max-w-[1280px] mx-auto px-5 md:px-10">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-8 md:mb-12">
+        <div className="mb-8 md:mb-12">
           <Eyebrow>{t('brands.eyebrow')}</Eyebrow>
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-[-0.035em] text-white">{t('brands.title')}</h2>
-          <p className="mt-3 text-white/55">{t('brands.subtitle')}</p>
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <SplitReveal text={t('brands.title')} className="text-3xl md:text-5xl font-extrabold tracking-[-0.035em] text-white" />
+          <Reveal delay={0.2}>
+            <p className="mt-3 text-white/55">{t('brands.subtitle')}</p>
+          </Reveal>
+          <motion.div {...inViewProps} variants={stagger(0.04, 0.3)} className="mt-4 flex flex-wrap gap-1.5">
             {sectors.map((key) => (
-              <span key={key} className="px-3 py-1.5 rounded-full border border-white/10 text-xs font-medium text-white/65">
+              <motion.span
+                key={key}
+                variants={{ hidden: { opacity: 0, scale: 0.8, y: 10 }, show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
+                className="px-3 py-1.5 rounded-full border border-white/10 text-xs font-medium text-white/65 hover:border-white/40 hover:text-white transition-colors"
+              >
                 {t(key)}
-              </span>
+              </motion.span>
             ))}
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          {...inViewProps}
+          variants={stagger(0.045)}
           className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2 md:gap-3"
           dir="ltr"
         >
           {brands.map((b) => (
-            <div
+            <motion.div
               key={b.name}
+              variants={{
+                hidden: { clipPath: 'inset(0% 0% 100% 0% round 14px)', opacity: 0 },
+                show: { clipPath: 'inset(0% 0% 0% 0% round 14px)', opacity: 1, transition: { duration: 0.8, ease: CUT } },
+              }}
               tabIndex={0}
               title={b.name}
               className="brand-tile h-[72px] md:h-24 rounded-xl md:rounded-2xl border border-white/10 bg-white/[0.03] flex items-center justify-center px-4 transition-colors duration-300 outline-none"
@@ -88,7 +99,7 @@ const Brands = () => {
                 style={{ height: b.h, maxWidth: '100%' }}
                 className="brand-logo object-contain select-none"
               />
-            </div>
+            </motion.div>
           ))}
         </motion.div>
       </div>
