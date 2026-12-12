@@ -8,9 +8,14 @@ const Layout = () => {
   const { language } = useLanguage();
 
   return (
-    <div 
-      className="min-h-screen bg-white dark:bg-slate-900 text-slate-900 dark:text-white transition-colors duration-300"
-      style={{ fontFamily: language === 'ar' ? "'Cairo', sans-serif" : "'Inter', sans-serif" }}
+    <div
+      className="min-h-screen bg-[#0B0B0B] text-white antialiased selection:bg-white selection:text-black"
+      style={{
+        fontFamily:
+          language === 'ar'
+            ? "'IBM Plex Sans Arabic', 'Geist', sans-serif"
+            : "'Geist', 'IBM Plex Sans Arabic', sans-serif",
+      }}
       dir={language === 'ar' ? 'rtl' : 'ltr'}
     >
       <Navbar />

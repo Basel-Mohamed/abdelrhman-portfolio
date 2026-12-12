@@ -8,12 +8,12 @@ import Contact from './components/Contact';
 
 const Home = () => {
   return (
-    <main className="overflow-x-hidden">
+    <main className="overflow-x-clip">
       <Hero />
-      <About />
       <Work />
-      <Experience />
       <Brands />
+      <Experience />
+      <About />
       <Contact />
     </main>
   );
