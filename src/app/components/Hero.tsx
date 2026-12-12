@@ -1,293 +1,129 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Play, Video, Brain } from 'lucide-react';
+import { ArrowDownRight, Download } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import profileImg from "../../../assets/1.jpg"
+import { SlashMark } from './Mark';
+import portrait from '../../../assets/portrait.jpg';
+
+export const CV_URL = '/Abdalrhman-Ahmed-CV.pdf';
+
+// The first screen renders instantly (no JS-driven fade), so it is never blank on slow phones.
+const fadeUp = (_delay = 0) => ({});
 
 const Hero = () => {
-  const { t, language } = useLanguage();
-  const isRtl = language === 'ar';
+  const { t } = useLanguage();
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-  };
-
-  const badges = [
-    { text: t('hero.badge.video'), icon: <Video size={14} /> },
-    { text: t('hero.badge.ai'), icon: <Brain size={14} /> },
+  const skills = [
+    { n: '01', short: t('hero.skill1'), full: t('hero.skill1.full'), desc: t('hero.skill1.desc') },
+    { n: '02', short: t('hero.skill2'), full: t('hero.skill2.full'), desc: t('hero.skill2.desc') },
+    { n: '03', short: t('hero.skill3'), full: t('hero.skill3.full'), desc: t('hero.skill3.desc') },
   ];
 
   const stats = [
-    { num: 2, suffix: "+", label: t('hero.stats.exp') },
-    { num: 150, suffix: "+", label: t('hero.stats.projects') },
-    { num: 15, suffix: "+", label: t('hero.stats.strategy') },
+    { value: 150, suffix: '+', label: t('hero.stats.projects') },
+    { value: 30, suffix: '+', label: t('hero.stats.industries') },
+    { text: 'ATL', label: t('hero.stats.atl') },
   ];
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white dark:bg-[#0f172a] transition-colors duration-500 pt-24 pb-12 lg:pt-32">
+    <section id="home" className="relative overflow-hidden pt-24 md:pt-32 pb-10 md:pb-20">
+      {/* soft light behind the portrait, no colour */}
+      <div className="pointer-events-none absolute -top-40 end-[-10%] w-[620px] h-[620px] rounded-full bg-white/[0.04] blur-[120px]" />
 
-      {/* 1. Background Depth - Optimized with transform/opacity */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        {/* Large blurred gradient circle behind text */}
-        <motion.div
-          animate={{
-            scale: [1, 1.1, 1],
-            opacity: [0.3, 0.5, 0.3],
-            rotate: [0, 5, 0]
-          }}
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className={`absolute top-1/4 ${isRtl ? '-right-[10%]' : '-left-[10%]'} w-[800px] h-[800px] bg-[#4cc8ed]/10 rounded-full blur-[120px] mix-blend-screen dark:mix-blend-screen`}
-        />
-
-        {/* Secondary soft mesh gradient */}
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            x: [0, 50, 0],
-            y: [0, -50, 0]
-          }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-          className={`absolute bottom-0 ${isRtl ? 'left-0' : 'right-0'} w-[600px] h-[600px] bg-purple-500/5 dark:bg-purple-900/10 rounded-full blur-[100px]`}
-        />
-
-        {/* Floating Particles */}
-        {[...Array(5)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-[#4cc8ed] rounded-full"
-            initial={{ opacity: 0, x: Math.random() * 1000, y: Math.random() * 800 }}
-            animate={{
-              y: [null, Math.random() * -100],
-              opacity: [0, 0.5, 0]
-            }}
-            transition={{
-              duration: Math.random() * 5 + 5,
-              repeat: Infinity,
-              ease: "linear",
-              delay: Math.random() * 2
-            }}
-            style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }}
-          />
-        ))}
-      </div>
-
-      {/* UPDATED: max-w-[1440px] and dynamic responsive padding */}
-      <div className="max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-20 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-
-          {/* Left Content - Typography & CTA */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className={`flex flex-col gap-8 ${isRtl ? 'lg:text-right' : 'lg:text-left'} text-center`}
-          >
-            {/* 2. Professional Role Badges */}
-            <motion.div variants={itemVariants} className={`flex flex-wrap gap-3 justify-center ${isRtl ? 'lg:justify-end' : 'lg:justify-start'}`}>
-              {badges.map((badge, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/50 dark:bg-white/5 backdrop-blur-md border border-slate-200 dark:border-white/10 shadow-sm hover:border-[#4cc8ed]/50 hover:bg-[#4cc8ed]/5 transition-all cursor-default group"
-                >
-                  <span className="text-[#4cc8ed] group-hover:scale-110 transition-transform duration-300">{badge.icon}</span>
-                  <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 tracking-wide uppercase">{badge.text}</span>
-                </div>
-              ))}
-            </motion.div>
-
-            {/* Name Tag */}
-            <motion.div variants={itemVariants}>
-              <h2 className="text-lg font-bold text-[#4cc8ed] mb-2 tracking-widest uppercase flex items-center gap-3 justify-center lg:justify-start flex-row-reverse lg:flex-row">
-                <span className="w-12 h-[2px] bg-[#4cc8ed]"></span>
-                Abdalrhman Ahmed
-                <span className={`w-12 h-[2px] bg-[#4cc8ed] lg:hidden`}></span>
-              </h2>
-
-              {/* 1. Strengthen Typography Hierarchy */}
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-[1.15] tracking-tight mb-4">
-                {t('hero.mainHeadline')}
-              </h1>
-
-              <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
-                {t('hero.subHeadline')}
-              </p>
-            </motion.div>
-
-            {/* 6. Refine CTA Section */}
-            <motion.div variants={itemVariants} className="flex flex-col gap-6">
-              <div className={`flex flex-col sm:flex-row gap-4 justify-center ${isRtl ? 'lg:justify-end' : 'lg:justify-start'}`}>
-                <motion.a
-                  whileHover={{ y: -4, shadow: "0 20px 25px -5px rgba(76, 200, 237, 0.4)" }}
-                  whileTap={{ scale: 0.98 }}
-                  href="#contact"
-                  className="px-8 py-4 bg-[#4cc8ed] text-white font-bold rounded-xl shadow-lg shadow-[#4cc8ed]/25 transition-all flex items-center justify-center gap-2 group relative overflow-hidden"
-                >
-                  <span className="relative z-10 flex items-center gap-2">
-                    {t('hero.cta.work')}
-                    <ArrowRight className={`w-5 h-5 transition-transform group-hover:translate-x-1 ${isRtl ? 'rotate-180 group-hover:-translate-x-1' : ''}`} />
-                  </span>
-                  {/* Button Glow Effect */}
-                  <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 backdrop-blur-sm" />
-                </motion.a>
-
-                <motion.a
-                  whileHover={{ backgroundColor: "rgba(76, 200, 237, 0.05)" }}
-                  whileTap={{ scale: 0.98 }}
-                  target='blank'
-                  href="https://drive.google.com/drive/u/1/folders/19MoOFdx__BZsQSN6X3gl00CX0UdksrVy"
-                  className="px-8 py-4 bg-transparent text-slate-900 dark:text-white font-bold rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-[#4cc8ed] dark:hover:border-[#4cc8ed] transition-all flex items-center justify-center gap-2 group"
-                >
-                  <Play className="w-5 h-5 fill-current text-[#4cc8ed] group-hover:scale-110 transition-transform" />
-                  {t('hero.cta.portfolio')}
-                </motion.a>
-              </div>
-            </motion.div>
-
-            {/* 3. Credibility Stats Section */}
-            <motion.div
-              variants={itemVariants}
-              className={`pt-8 mt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-8 justify-center ${isRtl ? 'lg:justify-end' : 'lg:justify-start'}`}
-            >
-              {stats.map((stat, i) => (
-                <div
-                  key={i}
-                  className={`flex items-center gap-4 ${i !== stats.length - 1 ? (isRtl ? 'border-l border-slate-200 dark:border-slate-800 pl-8 md:pl-12' : 'border-r border-slate-200 dark:border-slate-800 pr-8 md:pr-12') : ''}`}
-                >
-                  <div className={`text-left ${isRtl ? 'text-right' : ''}`}>
-                    <h4 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white flex items-center">
-                      <AnimatedNumber value={stat.num} suffix={stat.suffix} />
-                    </h4>
-                    <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wide">{stat.label}</p>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
+      <div className="relative max-w-[1280px] mx-auto px-5 md:px-10 grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-16 items-center">
+        {/* Text */}
+        <div>
+          {/* Mobile: small portrait next to the name, so the face is on the first screen */}
+          <motion.div {...fadeUp(0)} className="flex items-center gap-4 mb-6 lg:mb-8">
+            <img
+              src={portrait}
+              alt=""
+              className="lg:hidden w-[76px] h-[76px] rounded-2xl object-cover object-[50%_18%] ring-1 ring-white/10"
+            />
+            <div>
+              <p className="text-xs md:text-sm font-semibold tracking-[0.18em] uppercase text-white">{t('hero.name')}</p>
+              <p className="mt-1 text-[13px] md:text-sm text-white/55 leading-snug max-w-[280px] md:max-w-none">{t('hero.role')}</p>
+            </div>
           </motion.div>
 
-          {/* Right Content - 5. Enhance Photo & Icon Area */}
-          <div className="relative flex justify-center lg:justify-end items-center h-[500px] md:h-[600px] w-full -mt-8 lg:-mt-16">
+          <motion.h1
+            {...fadeUp(0.05)}
+            className="text-[40px] leading-[1.02] sm:text-6xl lg:text-[76px] lg:leading-[0.98] font-extrabold tracking-[-0.045em] text-white"
+          >
+            {t('hero.mainHeadline')}
+          </motion.h1>
 
-            {/* Main Image Container */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.4 }}
-              className="relative w-[300px] h-[300px] md:w-[400px] md:h-[400px] z-10"
-            >
-              {/* Rotating Rings */}
-              <div className="absolute inset-[-40px] rounded-full border border-[#4cc8ed]/20 animate-[spin_20s_linear_infinite]" />
-              <div className="absolute inset-[-20px] rounded-full border border-dashed border-[#4cc8ed]/30 animate-[spin_15s_linear_infinite_reverse]" />
+          <motion.p {...fadeUp(0.1)} className="mt-5 md:mt-6 text-base md:text-lg text-white/60 leading-relaxed max-w-xl">
+            {t('hero.subHeadline')}
+          </motion.p>
 
-              {/* Glow Behind Image */}
-              <div className="absolute inset-0 bg-[#4cc8ed]/20 blur-[60px] rounded-full animate-pulse" />
-
-              {/* Image Itself */}
-              <div className="relative w-full h-full rounded-full overflow-hidden border-[6px] border-white dark:border-slate-800 shadow-2xl shadow-[#4cc8ed]/20"> 
-                <img
-                  src={profileImg}
-                  alt="Abdalrhman Ahmed"
-                  className="w-full h-full object-cover scale-105"
-                />
+          {/* The three skills */}
+          <motion.div {...fadeUp(0.15)} className="mt-7 md:mt-9 grid grid-cols-3 gap-2 md:gap-3 max-w-2xl">
+            {skills.map((s) => (
+              <div key={s.n} className="rounded-2xl border border-white/10 bg-white/[0.03] p-3 md:p-4">
+                <span className="block text-[10px] md:text-xs font-bold text-white/40 mb-2">{s.n}</span>
+                <span className="block text-sm md:text-base font-bold text-white leading-tight">
+                  <span className="md:hidden">{s.short}</span>
+                  <span className="hidden md:inline">{s.full}</span>
+                </span>
+                <span className="block mt-1 text-[10.5px] md:text-xs text-white/45 leading-snug">{s.desc}</span>
               </div>
+            ))}
+          </motion.div>
 
-              {/* Floating Icons */}
-              <FloatingIcon
-                delay={0}
-                className="absolute -top-6 -right-6 md:top-0 md:-right-8 bg-[#00005b] text-[#9999ff] border-[#9999ff]/30 shadow-[#00005b]/50"
-                label="Pr"
-                subLabel="Premiere"
-              />
-              <FloatingIcon
-                delay={1.5}
-                className="absolute top-1/2 -right-16 md:-right-24 bg-[#330000] text-[#ff9a00] border-[#ff9900]/30 shadow-[#330000]/50"
-                label="Ai"
-                subLabel="Illustrator"
-              />
-              <FloatingIcon
-                delay={0.8}
-                className="absolute bottom-4 -left-4 md:bottom-10 md:-left-6 bg-[#1a0033] text-[#d9a8ff] border-[#d9a8ff]/30 shadow-[#1a0033]/50"
-                label="Ae"
-                subLabel="After Effects"
-              />
-              <FloatingIcon
-                delay={2.2}
-                className="absolute top-10 -left-6 md:top-16 md:-left-12 bg-[#001833] text-[#31a8ff] border-[#31a8ff]/30 shadow-[#001833]/50"
-                label="Ps"
-                subLabel="Photoshop"
-              />
-            </motion.div>
+          <motion.div {...fadeUp(0.2)} className="mt-6 md:mt-8 grid grid-cols-2 sm:flex gap-2 md:gap-3">
+            <a
+              href="#work"
+              className="inline-flex items-center justify-center gap-1.5 md:gap-2 px-3 md:px-7 py-3.5 rounded-xl whitespace-nowrap bg-white text-black text-sm md:text-base font-semibold hover:bg-white/85 transition-colors"
+            >
+              {t('hero.cta.portfolio')}
+              <ArrowDownRight size={17} className="shrink-0 rtl:-scale-x-100" />
+            </a>
+            <a
+              href={CV_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 md:gap-2 px-3 md:px-7 py-3.5 rounded-xl whitespace-nowrap border border-white/15 text-white text-sm md:text-base font-semibold hover:bg-white/[0.06] transition-colors"
+            >
+              <Download size={16} className="shrink-0" />
+              {t('hero.downloadCV')}
+            </a>
+          </motion.div>
+        </div>
 
+        {/* Desktop portrait */}
+        <div className="hidden lg:block relative">
+          <div className="relative aspect-[4/5] rounded-[28px] overflow-hidden ring-1 ring-white/10">
+            <img src={portrait} alt="Abdalrhman Ahmed" className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
           </div>
+          <SlashMark className="absolute -bottom-6 -start-8 h-16 w-auto text-white" />
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="relative max-w-[1280px] mx-auto px-5 md:px-10 mt-10 md:mt-16">
+        <div className="grid grid-cols-3 border-y border-white/10">
+          {stats.map((s, i) => (
+            <div key={i} className={`py-4 md:py-6 text-center lg:text-start lg:px-6 ${i > 0 ? 'border-s border-white/10' : ''}`}>
+              <div className="text-2xl md:text-4xl font-extrabold tracking-[-0.03em] text-white" dir="ltr">
+                {s.text ?? <Counter value={s.value!} suffix={s.suffix!} />}
+              </div>
+              <div className="mt-1 text-[10px] md:text-xs font-medium uppercase tracking-[0.12em] text-white/45">{s.label}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
 };
 
-// --- Custom Animated Number Component ---
-const AnimatedNumber = ({ value, suffix }: { value: number, suffix: string }) => {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let startTime: number;
-    const duration = 2000; // Total animation time (2 seconds)
-
-    const updateCounter = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = timestamp - startTime;
-
-      if (progress < duration) {
-        // Easing out so the numbers slow down as they reach the target
-        const easeOut = 1 - Math.pow(1 - progress / duration, 4);
-        setCount(Math.floor(easeOut * value));
-        requestAnimationFrame(updateCounter);
-      } else {
-        setCount(value);
-      }
-    };
-
-    // Delay the start slightly so it happens smoothly as the page loads
-    const timer = setTimeout(() => {
-      requestAnimationFrame(updateCounter);
-    }, 400);
-
-    return () => clearTimeout(timer);
-  }, [value]);
-
-  return (
-    <>
-      {count}
-      <span className="text-[#4cc8ed] ml-1">{suffix}</span>
-    </>
-  );
-};
-
-const FloatingIcon = ({ delay, className, label, subLabel }: { delay: number, className: string, label: string, subLabel: string }) => (
-  <motion.div
-    initial={{ y: 20, opacity: 0, scale: 0.8 }}
-    animate={{ y: [0, -12, 0], opacity: 1, scale: 1 }}
-    transition={{
-      y: { duration: 5, repeat: Infinity, ease: "easeInOut", delay: delay },
-      opacity: { duration: 0.5, delay: 0.8 + delay },
-      scale: { duration: 0.5, delay: 0.8 + delay }
-    }}
-    whileHover={{ scale: 1.1, rotate: 5 }}
-    className={`w-16 h-16 md:w-20 md:h-20 rounded-2xl flex flex-col items-center justify-center border backdrop-blur-sm z-20 shadow-lg cursor-pointer ${className}`}
-  >
-    <span className="text-2xl md:text-3xl font-bold">{label}</span>
-  </motion.div>
+// Plain numbers: always correct on every device, no count-up that can stall.
+const Counter = ({ value, suffix }: { value: number; suffix: string }) => (
+  <span>
+    {value}
+    <span className="text-white/50">{suffix}</span>
+  </span>
 );
 
 export default Hero;
