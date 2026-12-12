@@ -32,10 +32,10 @@ const translations: Record<string, Record<Language, string>> = {
   'hero.skill1.desc': { en: 'Commercials, reels, podcasts', ar: 'إعلانات وريلز وبودكاست' },
   'hero.skill2': { en: 'Animate', ar: 'موشن' },
   'hero.skill2.full': { en: 'Motion Graphics', ar: 'موشن جرافيك' },
-  'hero.skill2.desc': { en: 'After Effects, explainers', ar: 'After Effects وفيديوهات شرح' },
+  'hero.skill2.desc': { en: 'After Effects, Photoshop', ar: 'After Effects وPhotoshop' },
   'hero.skill3': { en: 'Generate', ar: 'ذكاء اصطناعي' },
   'hero.skill3.full': { en: 'AI Video Production', ar: 'إنتاج فيديو بالذكاء الاصطناعي' },
-  'hero.skill3.desc': { en: 'Seedance, Kling, Veo', ar: 'Seedance وKling وVeo' },
+  'hero.skill3.desc': { en: 'Seedance, Kling, Veo and more', ar: 'Seedance وKling وVeo وغيرهم' },
   'hero.cta.portfolio': { en: 'Watch my work', ar: 'شاهد أعمالي' },
   'hero.downloadCV': { en: 'Download CV', ar: 'تحميل السيرة الذاتية' },
   'hero.stats.projects': { en: 'Projects', ar: 'مشروع' },
@@ -44,20 +44,21 @@ const translations: Record<string, Record<Language, string>> = {
 
   // About
   'about.eyebrow': { en: 'About', ar: 'من أنا' },
-  'about.title': { en: 'Editor first. Thinks like an advertiser.', ar: 'مونتير في الأساس، ويفكر بعقلية معلن.' },
+  'about.title': { en: 'An editor who thinks like an advertiser.', ar: 'مونتير يفكر بعقلية معلن.' },
   'about.p1': {
     en: "I’m Abdalrhman, a Video Editor, Motion Graphics Designer and AI Video Creator. I take brand videos from supplied footage or a single reference all the way to final delivery.",
     ar: "أنا عبد الرحمن، مونتير فيديو ومصمم موشن جرافيك وصانع فيديو بالذكاء الاصطناعي. أتولى فيديو البراند من المادة المصورة أو من مرجع واحد حتى التسليم النهائي.",
   },
   'about.p2': {
-    en: "Because I combine all three disciplines, one person can edit the commercial, animate the graphics and generate the shots that were never filmed, then adapt it all from billboards and LED screens to reels.",
-    ar: "لأنني أجمع بين التخصصات الثلاثة، يمكن لشخص واحد أن يقوم بمونتاج الإعلان وتحريك الجرافيك وتوليد اللقطات التي لم تُصوَّر، ثم تكييف كل ذلك من اللوحات الإعلانية وشاشات LED إلى الريلز.",
+    en: "Because I combine all three disciplines, one person can edit the commercial, animate the graphics and generate the shots that were never filmed, so the whole video keeps one idea and one look.",
+    ar: "لأنني أجمع بين التخصصات الثلاثة، يمكن لشخص واحد أن يقوم بمونتاج الإعلان وتحريك الجرافيك وتوليد اللقطات التي لم تُصوَّر، فيخرج الفيديو كله بفكرة واحدة وشكل واحد.",
   },
   'about.p3': {
-    en: "I’ve worked on projects for brands including MG, Mitsubishi, Jaecoo, Bank ABC, Bajaj, German Saudi Hospital and Farben.",
-    ar: "عملت على مشاريع لعلامات تجارية منها MG وMitsubishi وJaecoo وBank ABC وBajaj والمستشفى السعودي الألماني وFarben.",
+    en: "I’ve worked on projects for brands including MG, Mitsubishi, Jaecoo, Bank ABC and Bajaj.",
+    ar: "عملت على مشاريع لعلامات تجارية منها MG وMitsubishi وJaecoo وBank ABC وBajaj.",
   },
   'about.tools': { en: 'Tools', ar: 'الأدوات' },
+  'about.tools.more': { en: 'and more', ar: 'وغيرهم' },
   'about.edu': { en: 'Education', ar: 'التعليم' },
   'about.edu.value': { en: 'B.A. Mass Communication, Advertising, Ain Shams University (2027)', ar: 'بكالوريوس الإعلام، قسم الإعلان، جامعة عين شمس (2027)' },
 
@@ -103,7 +104,7 @@ const translations: Record<string, Record<Language, string>> = {
   'brands.sector1': { en: 'Automotive', ar: 'السيارات' },
   'brands.sector2': { en: 'Banking', ar: 'البنوك' },
   'brands.sector3': { en: 'Real Estate', ar: 'العقارات' },
-  'brands.sector4': { en: 'Food & Restaurants', ar: 'الأغذية والمطاعم' },
+  'brands.sector4': { en: 'F&B', ar: 'الأغذية والمشروبات' },
   'brands.sector5': { en: 'Healthcare', ar: 'الرعاية الصحية' },
   'brands.sector6': { en: 'Construction', ar: 'المقاولات' },
   'brands.sector7': { en: 'Beauty', ar: 'التجميل' },
