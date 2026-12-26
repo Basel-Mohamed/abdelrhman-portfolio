@@ -46,18 +46,18 @@ const projects: Project[] = [
     skill: 'ai',
   },
   {
-    id: '_lzQGNhJOio', thumb: abdelwahabThumb, vertical: false,
-    title: { en: 'Abdelwahab Book Promo', ar: 'إعلان كتاب عبد الوهاب' },
-    category: { en: 'Publishing', ar: 'النشر' },
-    role: { en: 'AI Animation', ar: 'أنيميشن بالذكاء الاصطناعي' },
-    skill: 'ai',
-  },
-  {
     id: 'uYg7-XtktFY', thumb: gameThumb, vertical: false,
     title: { en: 'Bonto Card Game Explainer', ar: 'شرح لعبة بونطو' },
     category: { en: 'Explainer', ar: 'فيديو شرح' },
     role: { en: 'Motion Graphics', ar: 'موشن جرافيك' },
     skill: 'motion',
+  },
+  {
+    id: '_lzQGNhJOio', thumb: abdelwahabThumb, vertical: false,
+    title: { en: 'Abdelwahab Book Promo', ar: 'إعلان كتاب عبد الوهاب' },
+    category: { en: 'Publishing', ar: 'النشر' },
+    role: { en: 'AI Animation', ar: 'أنيميشن بالذكاء الاصطناعي' },
+    skill: 'ai',
   },
 ];
 
