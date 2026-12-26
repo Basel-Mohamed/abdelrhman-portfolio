@@ -8,7 +8,6 @@ import { useLanguage } from '../context/LanguageContext';
 import mgThumb from '../../../assets/work/mg.jpg';
 import dongfengThumb from '../../../assets/work/dongfeng.jpg';
 import alzheimerThumb from '../../../assets/work/alzheimer.jpg';
-import molhemThumb from '../../../assets/work/molhem.jpg';
 import abdelwahabThumb from '../../../assets/work/abdelwahab.jpg';
 import gameThumb from '../../../assets/work/game.jpg';
 
@@ -47,13 +46,6 @@ const projects: Project[] = [
     skill: 'ai',
   },
   {
-    id: 'wrX6PW9Z2Xg', thumb: molhemThumb, vertical: true,
-    title: { en: 'Molhem', ar: 'مُلهم' },
-    category: { en: 'Social Content', ar: 'محتوى سوشيال' },
-    role: { en: 'Editing & Motion Graphics', ar: 'مونتاج وموشن جرافيك' },
-    skill: 'motion',
-  },
-  {
     id: '_lzQGNhJOio', thumb: abdelwahabThumb, vertical: false,
     title: { en: 'Abdelwahab Book Promo', ar: 'إعلان كتاب عبد الوهاب' },
     category: { en: 'Publishing', ar: 'النشر' },
@@ -71,19 +63,20 @@ const projects: Project[] = [
 
 const DRIVE_URL = 'https://drive.google.com/drive/u/1/folders/19MoOFdx__BZsQSN6X3gl00CX0UdksrVy';
 
+// The observer sits on an unclipped wrapper: a fully clipped card reports itself as out of view.
+// Reels wipe upwards. Wide films are taller than most screens, so they wipe sideways and
+// whatever part is on screen shows straight away.
 const WorkCard = ({ p, lang, onOpen, index }: { p: Project; lang: 'en' | 'ar'; onOpen: () => void; index: number }) => (
+  <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px 0px' }}>
   <motion.button
     type="button"
     onClick={onOpen}
-    initial="hidden"
-    whileInView="show"
-    viewport={{ once: true, margin: '-60px 0px' }}
     variants={{
-      hidden: { clipPath: 'inset(100% 0% 0% 0% round 16px)', y: 40 },
+      hidden: { clipPath: p.vertical ? 'inset(100% 0% 0% 0% round 16px)' : 'inset(0% 100% 0% 0% round 16px)', y: p.vertical ? 40 : 0 },
       show: { clipPath: 'inset(0% 0% 0% 0% round 16px)', y: 0, transition: { duration: 1.05, ease: CUT, delay: (index % 4) * 0.08 } },
     }}
-    className={`group relative w-full overflow-hidden rounded-2xl bg-white/[0.04] text-start ring-1 ring-white/10 hover:ring-white/40 transition-[box-shadow] duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-      p.vertical ? 'aspect-[9/16]' : 'aspect-video'
+    className={`group relative block w-full overflow-hidden rounded-2xl bg-white/[0.04] text-start ring-1 ring-white/10 hover:ring-white/40 transition-[box-shadow] duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+      p.vertical ? 'aspect-[9/16]' : 'aspect-[4/3] sm:aspect-video'
     }`}
     aria-label={`${p.title[lang]}, ${p.role[lang]}`}
   >
@@ -96,24 +89,27 @@ const WorkCard = ({ p, lang, onOpen, index }: { p: Project; lang: 'en' | 'ar'; o
         alt={p.title[lang]}
         loading="lazy"
         draggable={false}
-        className="absolute inset-0 w-full h-full object-cover transition-[transform,filter] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06] grayscale-[35%] group-hover:grayscale-0"
+        className={`absolute inset-0 w-full h-full object-cover transition-[transform,filter] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] ${
+          p.vertical ? 'group-hover:scale-[1.06] grayscale-[35%] group-hover:grayscale-0' : 'group-hover:scale-[1.03]'
+        }`}
       />
     </motion.div>
-    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
+    <div className={`absolute inset-0 bg-gradient-to-t to-transparent ${p.vertical ? 'from-black/90 via-black/10' : 'from-black/90 via-black/55 via-35% sm:from-black/85 sm:via-black/0 sm:via-45%'}`} />
 
-    <span className="absolute top-3 end-3 w-10 h-10 md:w-11 md:h-11 rounded-full bg-black/40 backdrop-blur-md ring-1 ring-white/25 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black group-hover:scale-110 transition-[background-color,color,transform] duration-500">
+    <span className={`absolute top-3 end-3 w-10 h-10 ${p.vertical ? 'md:w-11 md:h-11' : 'md:top-6 md:end-6 md:w-16 md:h-16'} rounded-full bg-black/40 backdrop-blur-md ring-1 ring-white/25 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black group-hover:scale-110 transition-[background-color,color,transform] duration-500`}>
       <Play size={16} className="ms-0.5 fill-current" />
     </span>
 
     <span aria-hidden="true" className="absolute bottom-0 inset-x-0 h-[2px] bg-white/15">
       <span className="block h-full bg-white origin-left rtl:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-[2400ms] ease-linear" />
     </span>
-    <div className="absolute bottom-0 inset-x-0 p-3.5 md:p-5 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-1">
+    <div className={`absolute bottom-0 inset-x-0 ${p.vertical ? 'p-3.5 md:p-5' : 'p-4 md:p-8'} transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-1`}>
       <p className="text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55">{p.category[lang]}</p>
-      <h3 className="mt-1 text-white font-bold text-sm md:text-lg leading-tight">{p.title[lang]}</h3>
-      <p className="mt-0.5 text-white/70 text-[11px] md:text-sm">{p.role[lang]}</p>
+      <h3 className={`mt-1 text-white leading-tight ${p.vertical ? 'font-bold text-base md:text-lg' : 'font-extrabold tracking-[-0.03em] text-xl md:text-4xl'}`}>{p.title[lang]}</h3>
+      <p className={`text-white/70 ${p.vertical ? 'mt-0.5 text-xs md:text-sm' : 'mt-1 text-xs md:text-base'}`}>{p.role[lang]}</p>
     </div>
   </motion.button>
+  </motion.div>
 );
 
 const Work = () => {
@@ -134,7 +130,7 @@ const Work = () => {
   }, [active]);
 
   const verticals = projects.filter((p) => p.vertical);
-  const horizontals = projects.filter((p) => !p.vertical);
+  const [openingFilm, closingFilm] = projects.filter((p) => !p.vertical);
 
   return (
     <section id="work" className="relative py-16 md:py-28">
@@ -151,16 +147,20 @@ const Work = () => {
 
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
-          {verticals.map((p, i) => (
-            <WorkCard key={p.id} p={p} lang={lang} index={i} onOpen={() => setActive(p)} />
-          ))}
-        </div>
+        {/* film, reels, film: each wide film gets the full width to itself */}
+        <div className="flex flex-col gap-3 md:gap-5">
+          <WorkCard p={openingFilm} lang={lang} index={0} onOpen={() => setActive(openingFilm)} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5 mt-3 md:mt-5">
-          {horizontals.map((p, i) => (
-            <WorkCard key={p.id} p={p} lang={lang} index={i} onOpen={() => setActive(p)} />
-          ))}
+          {/* phones swipe through the reels, larger screens see all three */}
+          <div className="-mx-5 px-5 scroll-px-5 flex gap-3 overflow-x-auto overflow-y-hidden snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:overflow-visible md:gap-5">
+            {verticals.map((p, i) => (
+              <div key={p.id} className="w-[64%] shrink-0 snap-start sm:w-auto">
+                <WorkCard p={p} lang={lang} index={i} onOpen={() => setActive(p)} />
+              </div>
+            ))}
+          </div>
+
+          <WorkCard p={closingFilm} lang={lang} index={0} onOpen={() => setActive(closingFilm)} />
         </div>
 
         <a
